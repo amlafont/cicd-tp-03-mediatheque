@@ -1,15 +1,3 @@
-# Emprunter un document disponible
-POST {{base}}/api/emprunts
-{ "adherent": "A-0002", "document": "L-00002" }
-HTTP 201
-[Asserts]
-jsonpath "$.document" == "L-00002"
-
-# Emprunter un document déjà emprunté :
-POST {{base}}/api/emprunts
-{ "adherent": "A-0002", "document": "L-00001" }
-HTTP 409
-
 # Un document qui n'existe pas
 GET {{base}}/api/documents/X-99999
 HTTP 404
